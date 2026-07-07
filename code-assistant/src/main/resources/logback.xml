@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 默认：只显示 INFO 及以上 -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+    <!-- AgentScope 自己的日志：调成 INFO；想看细节用 DEBUG -->
+    <logger name="io.agentscope" level="INFO"/>
+
+    <!-- OpenAI SDK：可能很啰嗦 -->
+    <logger name="com.openai" level="WARN"/>
+    <logger name="okhttp3" level="WARN"/>
+</configuration>
